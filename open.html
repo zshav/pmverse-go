@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PREMIUMverse</title>
+<style>body{margin:0;background:#0b0b0f;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:20px;padding:20px;box-sizing:border-box;text-align:center}
+button{background:#f5d67b;color:#111;border:0;border-radius:14px;padding:16px 28px;font-size:18px;font-weight:800}
+p{color:#ccc}</style></head>
+<body>
+<p id="msg">App ဖွင့်နေပါတယ်…</p>
+<button id="btn">App ဖွင့်ရန် နှိပ်ပါ</button>
+<script>
+var APPS = {
+  kbzpay:  {name:"KBZPay",  pkg:"com.kbzbank.kpaycustomer", scheme:"kbzpay"},
+  wavepay: {name:"WavePay", pkg:"mm.com.wavemoney.wavepay", scheme:"wavepay"},
+  ayapay:  {name:"AYA Pay", pkg:"com.ayaplus.subscriber",   scheme:"ayapay"}
+};
+var key = new URLSearchParams(location.search).get("app") || "kbzpay";
+var a = APPS[key] || APPS.kbzpay;
+document.getElementById("btn").textContent = a.name + " ဖွင့်ရန် နှိပ်ပါ";
+document.getElementById("msg").textContent = a.name + " ဖွင့်နေပါတယ်… မပွင့်ရင် အောက်ကခလုတ် နှိပ်ပါ။";
+function go(){
+  var ua = navigator.userAgent || "";
+  if (/Android/i.test(ua)) {
+    var fb = encodeURIComponent("https://play.google.com/store/apps/details?id=" + a.pkg);
+    location.href = "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=" +
+      a.pkg + ";S.browser_fallback_url=" + fb + ";end";
+  } else {
+    location.href = a.scheme + "://";
+  }
+}
+document.getElementById("btn").onclick = go;
+setTimeout(go, 400);
+</script></body></html>
