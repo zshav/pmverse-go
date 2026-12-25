@@ -29,7 +29,7 @@ var ROUTES = [
   "https://app.zshav.ccwu.cc"
 ];
 var PATH = location.pathname.indexOf("admin") >= 0 ? "/admin/" : "/app/";
-function dest(base){ return base + PATH + location.search + location.hash; }
+function dest(base){ var q = location.search ? location.search + "&cb=" + Date.now() : "?cb=" + Date.now(); return base + PATH + q + location.hash; }
 function go(base){ location.replace(dest(base)); }
 function probe(base){
   return new Promise(function(resolve){
