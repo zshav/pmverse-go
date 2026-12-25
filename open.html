@@ -22,7 +22,7 @@ function go(){
   var ua = navigator.userAgent || "";
   if (/Android/i.test(ua)) {
     var fb = encodeURIComponent("https://play.google.com/store/apps/details?id=" + a.pkg);
-    location.href = "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=" +
+    location.href = "intent://open#Intent;scheme=" + a.scheme + ";package=" +
       a.pkg + ";S.browser_fallback_url=" + fb + ";end";
   } else {
     location.href = a.scheme + "://";
