@@ -2,12 +2,12 @@
 <html lang="my"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PREMIUMverse</title>
-<style>body{margin:0;background:#0b0b0f;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:20px;padding:20px;box-sizing:border-box;text-align:center}
-#btn{background:#f5d67b;color:#111;border:0;border-radius:14px;padding:16px 28px;font-size:18px;font-weight:800}
+<style>body{margin:0;background:#0b0b0f;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:16px;padding:20px;box-sizing:border-box;text-align:center}
+a.btn{background:#f5d67b;color:#111;border-radius:14px;padding:16px 28px;font-size:18px;font-weight:800;text-decoration:none;display:block;width:100%;max-width:340px}
 p{color:#ccc}</style></head>
 <body>
-<p id="msg">App ဖွင့်နေပါတယ်…</p>
-<a id="btn" style="text-decoration:none;display:inline-block">App ဖွင့်ရန် နှိပ်ပါ</a>
+<p id="msg">App ဖွင့်ဖို့ နှိပ်ပါ</p>
+<div id="btns" style="display:flex;flex-direction:column;gap:16px;width:100%;align-items:center"></div>
 <script>
 var APPS = {
   kbzpay:  {name:"KBZPay",  pkg:"com.kbzbank.kpaycustomer", scheme:"kbzpay"},
@@ -16,25 +16,22 @@ var APPS = {
 };
 var key = new URLSearchParams(location.search).get("app") || "kbzpay";
 var a = APPS[key] || APPS.kbzpay;
-document.getElementById("btn").textContent = a.name + " ဖွင့်ရန် နှိပ်ပါ";
 document.getElementById("msg").textContent = a.name + " ဖွင့်ဖို့ အောက်ကခလုတ် နှိပ်ပါ။";
-function go(){
-  var ua = navigator.userAgent || "";
-  if (/Android/i.test(ua)) {
-    var fb = encodeURIComponent("https://play.google.com/store/apps/details?id=" + a.pkg);
-    location.href = "intent://open#Intent;scheme=" + a.scheme + ";package=" +
-      a.pkg + ";S.browser_fallback_url=" + fb + ";end";
-  } else {
-    location.href = a.scheme + "://";
-  }
-}
-var ua = navigator.userAgent || "";
-var btn = document.getElementById("btn");
-if (/Android/i.test(ua)) {
-  var fb = encodeURIComponent("https://play.google.com/store/apps/details?id=" + a.pkg);
-  btn.href = "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=" +
-    a.pkg + ";S.browser_fallback_url=" + fb + ";end";
-} else {
-  btn.href = a.scheme + "://";
-}
+var fb = encodeURIComponent("https://play.google.com/store/apps/details?id=" + a.pkg);
+var variants = [
+  a.name + " ဖွင့်ရန်",
+  a.name + " ဖွင့်ရန် (2)",
+  a.name + " ဖွင့်ရန် (3)"
+];
+var hrefs = [
+  "intent://open#Intent;scheme=" + a.scheme + ";package=" + a.pkg + ";action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=" + fb + ";end",
+  a.scheme + "://",
+  "intent:#Intent;action=android.intent.action.VIEW;package=" + a.pkg + ";S.browser_fallback_url=" + fb + ";end"
+];
+var box = document.getElementById("btns");
+variants.forEach(function(label, i){
+  var el = document.createElement("a");
+  el.className = "btn"; el.textContent = label; el.href = hrefs[i];
+  box.appendChild(el);
+});
 </script></body></html>
