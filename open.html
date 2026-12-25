@@ -32,8 +32,8 @@ var ua = navigator.userAgent || "";
 var btn = document.getElementById("btn");
 if (/Android/i.test(ua)) {
   var fb = encodeURIComponent("https://play.google.com/store/apps/details?id=" + a.pkg);
-  btn.href = "intent://open#Intent;scheme=" + a.scheme + ";package=" + a.pkg +
-    ";S.browser_fallback_url=" + fb + ";end";
+  btn.href = "intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=" +
+    a.pkg + ";S.browser_fallback_url=" + fb + ";end";
 } else {
   btn.href = a.scheme + "://";
 }
